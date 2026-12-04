@@ -1,0 +1,35 @@
+id = "echtish.win-notify"
+name = "Windows Notify (WSL)"
+version = "0.1.0"
+min_herdr_version = "0.9.0"
+description = "Windows toasts for selected agents from herdr in WSL; clicking one focuses the agent's pane."
+platforms = ["linux"]
+
+[[events]]
+on = "pane.agent_status_changed"
+command = ["python3", "notify.py"]
+
+[[events]]
+on = "pane.focused"
+command = ["python3", "notify.py"]
+
+[[actions]]
+id = "test"
+title = "Windows notify: send a test toast"
+contexts = ["pane", "tab", "workspace"]
+command = ["python3", "notify.py", "--test"]
+
+[[actions]]
+id = "toggle"
+title = "Windows notify: toggle on/off"
+command = ["python3", "notify.py", "--toggle"]
+
+[[actions]]
+id = "install-handler"
+title = "Windows notify: install click handler and herdr toast identity"
+command = ["python3", "setup_handler.py", "install"]
+
+[[actions]]
+id = "uninstall-handler"
+title = "Windows notify: remove click handler and herdr toast identity"
+command = ["python3", "setup_handler.py", "uninstall"]
