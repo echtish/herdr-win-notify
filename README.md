@@ -82,3 +82,8 @@ herdr plugin uninstall echtish.win-notify   # or `plugin unlink` for a linked cl
 ```sh
 herdr plugin log list --plugin echtish.win-notify --limit 10
 ```
+
+If `powershell.exe` fails with `Exec format error` in WSL (common after a
+distro upgrade), WSL's binfmt interop entry is missing. Run `wsl --shutdown`
+from Windows to reset it, or check /etc/systemd/system/systemd-binfmt.service.d/
+for stale overrides blocking WSLInterop and restart systemd-binfmt.
